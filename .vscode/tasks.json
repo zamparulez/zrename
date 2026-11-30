@@ -1,0 +1,8 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Installa ambiente", "type": "shell", "command": "install_all.bat", "problemMatcher": [] },
+    { "label": "Build .exe", "type": "shell", "command": "build.bat", "group": { "kind": "build", "isDefault": true }, "problemMatcher": [] },
+    { "label": "Test", "type": "shell", "command": ".venv\\Scripts\\python -m pytest tests", "problemMatcher": [] }
+  ]
+}

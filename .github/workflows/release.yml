@@ -1,0 +1,74 @@
+name: Build installer Windows
+
+on:
+  push:
+    tags: ["v*"]          # es: git tag v1.1.0 && git push --tags
+  workflow_dispatch:      # avvio manuale da GitHub > Actions
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Dipendenze
+        run: pip install -r requirements-dev.txt
+
+      - name: Test
+        run: pytest tests
+
+      - name: Versione
+        shell: pwsh
+        run: |
+          $v = "${{ github.ref_name }}".TrimStart("v")
+          if (-not ("${{ github.ref_type }}" -eq "tag")) { $v = "0.0.0-dev" }
+          "APP_VERSION=$v" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Build exe (PyInstaller)
+        run: >
+          pyinstaller --noconfirm --clean --windowed --name ZRename --icon assets/icon.ico
+          --add-data "assets;assets" --collect-data sv_ttk --collect-all pymupdf main.py
+
+      - name: Includi Tesseract OCR + lingua italiana
+        shell: pwsh
+        run: |
+          choco install tesseract -y --no-progress
+          $src = "C:\Program Files\Tesseract-OCR"
+          if (-not (Test-Path "$src\tesseract.exe")) { throw "Tesseract non trovato in $src" }
+          Copy-Item $src "dist\ZRename\tesseract" -Recurse
+          $td = "dist\ZRename\tesseract\tessdata"
+          New-Item -ItemType Directory -Force $td | Out-Null
+          foreach ($l in "ita","eng","osd") {
+            Invoke-WebRequest "https://github.com/tesseract-ocr/tessdata_fast/raw/main/$l.traineddata" -OutFile "$td\$l.traineddata"
+          }
+
+      - name: Installer (Inno Setup)
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DMyAppVersion=$env:APP_VERSION" installer\ZRename.iss
+
+      - name: Versione portatile (zip)
+        shell: pwsh
+        run: Compress-Archive -Path dist\ZRename\* -DestinationPath "installer\Output\ZRename-Portable-$env:APP_VERSION.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZRename-windows
+          path: installer/Output/*
+
+      - name: Pubblica release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: installer/Output/*
+          generate_release_notes: true
