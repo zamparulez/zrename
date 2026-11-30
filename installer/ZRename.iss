@@ -1,7 +1,7 @@
 ; Script Inno Setup 6 - crea ZRename-Setup-<versione>.exe
-; Uso locale:  ISCC.exe /DMyAppVersion=1.1.0 installer\ZRename.iss
+; Uso locale:  ISCC.exe /DMyAppVersion=1.1.1 installer\ZRename.iss
 #ifndef MyAppVersion
-  #define MyAppVersion "1.1.0"
+  #define MyAppVersion "1.1.1"
 #endif
 #define MyAppName "ZRename"
 #define MyAppExe "ZRename.exe"

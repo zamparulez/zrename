@@ -34,8 +34,8 @@ L'oggetto (es. «TV TCL», «Lavatrice Bosch», «cardiologica») e l'emittente 
 ### Creare l'exe e l'installer in locale
 - `build.bat` → `dist\ZRename\ZRename.exe`.
 - Per l'installer: installa [Inno Setup 6](https://jrsoftware.org/isdl.php), poi
-  `"C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DMyAppVersion=1.1.0 installer\ZRename.iss`
-  → `installer\Output\ZRename-Setup-1.1.0.exe`.
+  `"C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DMyAppVersion=1.1.1 installer\ZRename.iss`
+  → `installer\Output\ZRename-Setup-1.1.1.exe`.
   Per includere Tesseract copia la sua cartella in `dist\ZRename\tesseract\` (con `tessdata\ita.traineddata`) prima di compilare.
 
 ### Pubblicare su GitHub (release automatica)
@@ -47,11 +47,11 @@ git branch -M main
 git remote add origin https://github.com/<utente>/ZRename.git
 git push -u origin main
 
-git tag v1.1.0
-git push origin v1.1.0
+git tag v1.1.1
+git push origin v1.1.1
 ```
 Il workflow `.github/workflows/release.yml` (GitHub Actions) compila l'exe, include Tesseract + italiano, crea l'installer
-e lo zip portatile e li allega alla **Release** `v1.1.0`. Puoi anche lanciarlo a mano da *Actions › Build installer Windows*.
+e lo zip portatile e li allega alla **Release** `v1.1.1`. Puoi anche lanciarlo a mano da *Actions › Build installer Windows*.
 Per le nuove versioni: modifica `zrename/__init__.py`, poi nuovo tag `v1.2.0`.
 
 ### Struttura
@@ -62,4 +62,11 @@ Per le nuove versioni: modifica `zrename/__init__.py`, poi nuovo tag `v1.2.0`.
 
 ## Note
 - I file non vengono inviati a nessun servizio: tutto avviene sul tuo PC.
-- Licenza MIT. Tesseract OCR è Apache 2.0.
+
+## Licenza
+ZRename è software libero rilasciato con licenza **GNU AGPL-3.0-or-later** (vedi `LICENSE`), compatibile con la libreria
+PyMuPDF che usa per leggere i PDF. Le licenze dei componenti di terze parti (Tesseract OCR, ecc.) sono in
+`THIRD_PARTY_LICENSES.txt`. Chi distribuisce versioni modificate deve rendere disponibile il relativo codice sorgente con la stessa licenza.
+
+## Crediti
+Sviluppato con l'assistenza di Claude (Anthropic).

@@ -51,6 +51,12 @@ jobs:
             Invoke-WebRequest "https://github.com/tesseract-ocr/tessdata_fast/raw/main/$l.traineddata" -OutFile "$td\$l.traineddata"
           }
 
+      - name: Licenze
+        shell: pwsh
+        run: |
+          if (-not (Test-Path LICENSE)) { Invoke-WebRequest https://www.gnu.org/licenses/agpl-3.0.txt -OutFile LICENSE }
+          Copy-Item LICENSE, THIRD_PARTY_LICENSES.txt dist\ZRename\
+
       - name: Installer (Inno Setup)
         shell: pwsh
         run: |
