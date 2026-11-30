@@ -1,3 +1,19 @@
+<div align="center">
+
+☕ **Enjoying my software? Support my work!**
+
+<a href="https://buymeacoffee.com/zamparulez">
+  <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" 
+       alt="Buy Me A Coffee" 
+       width="200">
+</a>
+
+</div>
+
+---
+
+
+
 # ZRename
 
 Programma per Windows che **rinomina i documenti in base al contenuto**: legge PDF e immagini (testo nativo oppure OCR),
